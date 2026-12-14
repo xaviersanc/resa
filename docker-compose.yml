@@ -39,12 +39,11 @@ services:
       db:
         condition: service_healthy
     ports:
-    # - dans le conteneur, l'application écoute toujours sur 3000 : surcharge aussi PORT: "3000"
-    - "${PORT:-3000}:3000"
+      # - dans le conteneur, l'application écoute toujours sur 3000 : surcharge aussi PORT: "3000"
+      - "${PORT:-3000}:3000"
     # - publier le port ${PORT} de ta machine vers le port 3000 du conteneur : "${PORT:-3000}:3000"
-    
+
     # - attendre que db soit « healthy » (depends_on + condition)
-  
 
 # déclarer le volume nommé
 volumes:
