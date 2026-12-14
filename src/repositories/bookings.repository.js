@@ -15,6 +15,13 @@ async function findByRoom(roomId) {
   return rows;
 }
 
+async function roomExists(roomId) {
+  const { rows } = await pool.query("SELECT 1 FROM rooms WHERE id = $1", [
+    roomId,
+  ]);
+  return rows.length > 0;
+}
+
 async function search(q) {
   const { rows } = await pool.query(
     `${SELECT_BOOKINGS} WHERE b.title ILIKE $1 ORDER BY b.start_at`,
@@ -31,4 +38,4 @@ async function insert({ roomId, title, start, end }) {
   return rows[0];
 }
 
-module.exports = { findAll, findByRoom, search, insert };
+module.exports = { findAll, findByRoom, roomExists, search, insert };
