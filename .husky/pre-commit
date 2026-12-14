@@ -1,1 +1,4 @@
 npx --no -- lint-staged
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+echo "$files" | tr '\n' '\0' | xargs -0 npx --no -- secretlint --maskSecrets

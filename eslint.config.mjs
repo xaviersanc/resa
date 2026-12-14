@@ -6,7 +6,7 @@ export default [
   { ignores: ["**/node_modules/**", "**/backlog/**", "**/doc/**"] },
   js.configs.recommended,
   {
-    files: ["src/**/*.js"],
+    files: ["src/**/*.js", "commitlint.config.js"],
     languageOptions: { sourceType: "commonjs", globals: globals.node },
   },
   {

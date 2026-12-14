@@ -7,6 +7,6 @@ L'historique ressemble à « first commit », « fix », « wip ». Impossible d
 
 **Critères d'acceptation**
 
-- [ ] la convention Conventional Commits est documentée dans le README (section « Contribuer »)
-- [ ] Husky est installé : `npm install` active les hooks
-- [ ] hook `commit-msg` avec commitlint : `git commit -m "update"` est refusé
+- [x] la convention Conventional Commits est documentée dans le README (section « Contribuer »)
+- [x] Husky est installé : `npm install` active les hooks
+- [x] hook `commit-msg` avec commitlint : `git commit -m "update"` est refusé

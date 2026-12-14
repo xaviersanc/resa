@@ -51,31 +51,23 @@ npm run dev
 - **Windows, le démon Docker ne répond pas** : lancez Docker Desktop.
 - **Mauvaise version de Node** : `nvm use` (Windows : `nvm use 26`).
 
-## Équipe
-
-
 ## Contribuer
 
-### Messages de commit
-
-Les messages suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
+Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
 
 ```
-<type>(<portée facultative>): <description à l'impératif>
+type(portée optionnelle): description courte à l'impératif
 ```
 
-Types : `feat` (nouvelle fonctionnalité), `fix` (correction), `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+Types autorisés : `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 
-Exemples :
-
-```text
-feat: ajoute la validation des dates de réservation
-fix(bookings): refuse les créneaux qui se chevauchent
-docs: documente le démarrage en 3 commandes
+```bash
+git commit -m "feat(salles): ajouter le filtre par capacité"   # accepté
+git commit -m "update"                                          # refusé
 ```
 
-`git commit -m "update"` est refusé.
+Les hooks Git (Husky + commitlint) s'installent automatiquement avec `npm install` ; un message non conforme fait échouer le commit.
 
-### Hooks Git
+Avant chaque commit, `lint-staged` lance ESLint et Prettier sur les fichiers indexés, puis `secretlint` cherche les secrets. `npm run lint` et `npm run format` les lancent sur tout le projet.
 
-Husky installe les hooks à chaque `npm install` (script `prepare`). Le hook `commit-msg` lance commitlint, dont la configuration est dans `commitlint.config.mjs`. Pour tester un message sans committer : `echo "update" | npx commitlint`.
+## Équipe
