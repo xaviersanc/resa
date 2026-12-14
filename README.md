@@ -53,3 +53,29 @@ npm run dev
 
 ## Équipe
 
+
+## Contribuer
+
+### Messages de commit
+
+Les messages suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
+
+```
+<type>(<portée facultative>): <description à l'impératif>
+```
+
+Types : `feat` (nouvelle fonctionnalité), `fix` (correction), `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+
+Exemples :
+
+```text
+feat: ajoute la validation des dates de réservation
+fix(bookings): refuse les créneaux qui se chevauchent
+docs: documente le démarrage en 3 commandes
+```
+
+`git commit -m "update"` est refusé.
+
+### Hooks Git
+
+Husky installe les hooks à chaque `npm install` (script `prepare`). Le hook `commit-msg` lance commitlint, dont la configuration est dans `commitlint.config.mjs`. Pour tester un message sans committer : `echo "update" | npx commitlint`.
