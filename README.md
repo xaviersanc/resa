@@ -68,5 +68,6 @@ git commit -m "update"                                          # refusé
 
 Les hooks Git (Husky + commitlint) s'installent automatiquement avec `npm install` ; un message non conforme fait échouer le commit.
 
-## Équipe
+Avant chaque commit, `lint-staged` lance ESLint et Prettier sur les fichiers indexés, puis `secretlint` cherche les secrets. `npm run lint` et `npm run format` les lancent sur tout le projet.
 
+## Équipe

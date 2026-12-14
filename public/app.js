@@ -1,12 +1,15 @@
 async function loadRooms() {
   const res = await fetch("/api/rooms");
   const rooms = await res.json();
-  document.getElementById("room").innerHTML = rooms
-    .map(
-      (r) =>
-        `<option value="${r.id}">${r.name} (${r.capacity} places)</option>`,
-    )
-    .join("");
+  const select = document.getElementById("room");
+  select.replaceChildren(
+    ...rooms.map((r) => {
+      const option = document.createElement("option");
+      option.value = r.id;
+      option.textContent = `${r.name} (${r.capacity} places)`;
+      return option;
+    }),
+  );
 }
 
 function formatDate(value) {
@@ -14,15 +17,24 @@ function formatDate(value) {
 }
 
 function render(bookings) {
-  document.getElementById("bookings").innerHTML = bookings
-    .map(
-      (b) => `
-      <div class="booking">
-        <div><b>${b.room}</b> — ${b.title}</div>
-        <div class="when">${formatDate(b.start_at)} → ${formatDate(b.end_at)}</div>
-      </div>`,
-    )
-    .join("");
+  document.getElementById("bookings").replaceChildren(
+    ...bookings.map((b) => {
+      const item = document.createElement("div");
+      item.className = "booking";
+
+      const heading = document.createElement("div");
+      const room = document.createElement("b");
+      room.textContent = b.room;
+      heading.append(room, ` — ${b.title}`);
+
+      const when = document.createElement("div");
+      when.className = "when";
+      when.textContent = `${formatDate(b.start_at)} → ${formatDate(b.end_at)}`;
+
+      item.append(heading, when);
+      return item;
+    }),
+  );
 }
 
 async function loadBookings() {
@@ -32,7 +44,7 @@ async function loadBookings() {
 
 async function search() {
   const q = document.getElementById("q").value;
-  const res = await fetch("/api/bookings/search?q=" + q);
+  const res = await fetch("/api/bookings/search?q=" + encodeURIComponent(q));
   render(await res.json());
 }
 
@@ -49,7 +61,7 @@ async function book() {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  document.getElementById("message").innerHTML = res.ok
+  document.getElementById("message").textContent = res.ok
     ? "Réservation enregistrée"
     : data.error;
   loadBookings();
