@@ -11,7 +11,9 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "doctor": "node scripts/doctor.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "cors": "2.8.5",
@@ -30,5 +32,12 @@
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
     "prettier": "3.10.3"
+  },
+  "lint-staged": {
+    "*.{js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,html}": "prettier --write"
   }
 }
