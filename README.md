@@ -51,5 +51,22 @@ npm run dev
 - **Windows, le démon Docker ne répond pas** : lancez Docker Desktop.
 - **Mauvaise version de Node** : `nvm use` (Windows : `nvm use 26`).
 
+## Contribuer
+
+Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
+
+```
+type(portée optionnelle): description courte à l'impératif
+```
+
+Types autorisés : `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+
+```bash
+git commit -m "feat(salles): ajouter le filtre par capacité"   # accepté
+git commit -m "update"                                          # refusé
+```
+
+Les hooks Git (Husky + commitlint) s'installent automatiquement avec `npm install` ; un message non conforme fait échouer le commit.
+
 ## Équipe
 

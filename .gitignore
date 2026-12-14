@@ -21,3 +21,6 @@ Thumbs.db
 # Sorties de build / couverture
 coverage/
 dist/
+
+# Notes personnelles (non versionnées)
+RAPPEL-COMMITS.md
