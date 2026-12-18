@@ -1,6 +1,6 @@
 # Contribution de Alexandre
 
-> Les listes de tickets, pull requests et commits viennent de l'historique git. Le reste est un brouillon à relire par Alexandre.
+> Les listes de tickets, pull requests et commits viennent de l'historique git. Les quatre sections suivantes sont mon bilan personnel.
 
 **Rôles au Lab 1** : C
 
