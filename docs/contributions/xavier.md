@@ -7,15 +7,18 @@
 
 ## Tickets
 
-> Attribution déduite des messages de commit (les issues n'ont pas d'assigné) : à vérifier.
-> Le ticket #9 (secrets) n'est attribué à personne dans l'historique : à compléter.
+> Attribution vérifiée sur l'historique git : auteur de chaque commit et de chaque fichier ajouté. Les issues n'ont pas d'assigné.
 
 - [#1](https://github.com/xaviersanc/resa/issues/1) README de démarrage
-- [#2](https://github.com/xaviersanc/resa/issues/2) version de Node
-- [#3](https://github.com/xaviersanc/resa/issues/3) `.env` versionné
-- [#5](https://github.com/xaviersanc/resa/issues/5) configuration de l'éditeur
-- [#10](https://github.com/xaviersanc/resa/issues/10) dépendances vulnérables
-- [#14](https://github.com/xaviersanc/resa/issues/14), [#15](https://github.com/xaviersanc/resa/issues/15) chevauchement et validation des entrées
+- [#2](https://github.com/xaviersanc/resa/issues/2) version de Node (`.nvmrc`)
+- [#3](https://github.com/xaviersanc/resa/issues/3) `.env` retiré du suivi et `.env.example`
+- [#5](https://github.com/xaviersanc/resa/issues/5) configuration de l'éditeur (`.editorconfig`, extensions VS Code)
+- [#7](https://github.com/xaviersanc/resa/issues/7) hook `commit-msg` avec commitlint, en complément de la configuration ajoutée par Alexandre
+- [#9](https://github.com/xaviersanc/resa/issues/9) blocage des secrets : `secretlint` et hook `pre-commit` (ses commits sont étiquetés « #9 »)
+- [#10](https://github.com/xaviersanc/resa/issues/10) hook `pre-push` avec `npm audit` et mise à jour de la dépendance vulnérable
+- [#15](https://github.com/xaviersanc/resa/issues/15) validation des entrées de `POST /api/bookings` (commit « fix(#14) », PR #27)
+
+> Le ticket #6 (protection de `main`) est un ruleset créé sur le dépôt de Xavier : l'historique git ne dit pas qui l'a configuré.
 
 ## Pull requests
 

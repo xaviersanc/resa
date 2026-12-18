@@ -6,15 +6,15 @@
 
 ## Tickets
 
-> Attribution déduite des messages de commit (les issues n'ont pas d'assigné) : à vérifier.
+> Attribution vérifiée sur l'historique git : auteur de chaque commit et de chaque fichier ajouté. Les issues n'ont pas d'assigné.
 
 - [#4](https://github.com/xaviersanc/resa/issues/4) conteneurisation (Dockerfile, `.dockerignore`, docker-compose)
-- [#7](https://github.com/xaviersanc/resa/issues/7) commits conventionnels (commitlint, Husky)
+- [#7](https://github.com/xaviersanc/resa/issues/7) commits conventionnels : configuration commitlint et section « Contribuer » du README, en complément du hook `commit-msg` ajouté par Xavier
 - [#8](https://github.com/xaviersanc/resa/issues/8) ESLint, Prettier, lint-staged
 - [#11](https://github.com/xaviersanc/resa/issues/11) injection SQL dans la recherche
 - [#12](https://github.com/xaviersanc/resa/issues/12) XSS sur les titres de réservation
 - [#13](https://github.com/xaviersanc/resa/issues/13) durcissement HTTP (helmet, CORS, erreurs)
-- [#14](https://github.com/xaviersanc/resa/issues/14) correction du chevauchement et tests Jest
+- [#14](https://github.com/xaviersanc/resa/issues/14) correction de `overlaps()` et tests Jest (le commit « fix(#14) » de Xavier porte en réalité la validation du #15)
 - [#16](https://github.com/xaviersanc/resa/issues/16) accessibilité de l'interface
 - [#17](https://github.com/xaviersanc/resa/issues/17) interface adaptée au mobile
 - [#18](https://github.com/xaviersanc/resa/issues/18), [#19](https://github.com/xaviersanc/resa/issues/19), [#20](https://github.com/xaviersanc/resa/issues/20) documents agile, release, notes de contribution
@@ -48,12 +48,12 @@
 
 Résa est une application web de réservation des salles du campus (Node.js, Express, PostgreSQL), développée en binôme avec Xavier pendant les Labs 1 et 2. Il fallait la rendre reproductible, corriger ses failles et la publier en version 1.0.0, ce qui a été fait le 18/12/2026.
 
-Au Lab 1 j'ai tenu le rôle C. J'ai ensuite pris les tickets de sécurité (11, 12, 13), les outils de qualité (7, 8), le correctif de chevauchement avec ses tests (14), l'interface (16, 17) et les documents de fin de projet (18, 19, 20).
+Au Lab 1 j'ai tenu le rôle C. J'ai ensuite pris les tickets de sécurité (11, 12, 13), le ticket 8 et une partie du 7, le correctif de chevauchement avec ses tests (14), l'interface (16, 17) et les documents de fin de projet (18, 19, 20).
 
 ## Réalisations et choix techniques
 
 - **Conteneurisation (#4)** : un `Dockerfile` avec utilisateur non-root et dépendances de production seulement, un `.dockerignore`, et un `docker-compose.yml` avec PostgreSQL 17, un volume nommé et `db/init.sql` exécuté au premier démarrage.
-- **Qualité (#7, #8)** : commitlint et Husky refusent les messages de commit non conformes. ESLint, Prettier et lint-staged tournent au `pre-commit` sur les seuls fichiers indexés.
+- **Qualité (#7, #8)** : j'ai ajouté la configuration commitlint et la section « Contribuer » du README, sur le hook `commit-msg` que Xavier avait posé. ESLint, Prettier et lint-staged tournent au `pre-commit` sur les seuls fichiers indexés.
 - **Sécurité (#11, #12, #13)** : la recherche utilise une requête paramétrée contre l'injection SQL. Les titres sont affichés avec `textContent` au lieu de `innerHTML`, ce qui supprime la XSS. Côté HTTP, helmet pose une Content-Security-Policy, CORS est limité à l'origine de l'application et les erreurs 500 ne renvoient plus la pile d'appels.
 - **Chevauchement (#14)** : `overlaps()` ne voyait pas une réservation qui englobe entièrement une réservation existante. Je l'ai remplacée par `a.start < b.end && a.end > b.start` et j'ai ajouté Jest avec 18 tests. Deux d'entre eux échouent sans le correctif.
 - **Interface (#16, #17)** : balises sémantiques, `lang="fr"`, un `label` par champ, un vrai `button`, des contrastes conformes à WCAG AA, une balise viewport et des panneaux empilés sous 600 px. Lighthouse donne 100 en accessibilité sur l'application lancée.
