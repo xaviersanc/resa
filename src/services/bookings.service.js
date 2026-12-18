@@ -38,12 +38,12 @@ function checkRules(booking, existing) {
     minutesOfDay(start) < OPENING_HOUR * 60 ||
     minutesOfDay(end) > CLOSING_HOUR * 60
   ) {
-    throw new BookingRuleError(
+    throw new ValidationError(
       "La salle est fermée sur ce créneau (ouverture 8h–18h)",
     );
   }
   if (end - start > MAX_DURATION_MS) {
-    throw new BookingRuleError("Une réservation dure 4 heures au maximum");
+    throw new ValidationError("Une réservation dure 4 heures au maximum");
   }
   const clash = existing.find((other) =>
     overlaps(

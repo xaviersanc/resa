@@ -106,4 +106,17 @@ describe("createBooking", () => {
       service.createBooking({ ...valid, ...slot("09:00", "12:00") }),
     ).rejects.toMatchObject({ code: "BOOKING_RULE" });
   });
+
+  test.each([
+    ["avant l'ouverture", slot("07:00", "09:00")],
+    ["après la fermeture", slot("17:00", "19:00")],
+    ["plus de 4 heures", slot("08:00", "13:00")],
+  ])(
+    "rejette en VALIDATION (400), pas en conflit : %s",
+    async (_nom, creneau) => {
+      await expect(
+        service.createBooking({ ...valid, ...creneau }),
+      ).rejects.toMatchObject({ code: "VALIDATION" });
+    },
+  );
 });

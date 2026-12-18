@@ -1,10 +1,12 @@
 import js from "@eslint/js";
 import globals from "globals";
 import prettier from "eslint-config-prettier";
+import security from "eslint-plugin-security";
 
 export default [
   { ignores: ["**/node_modules/**", "**/backlog/**", "**/doc/**"] },
   js.configs.recommended,
+  security.configs.recommended,
   {
     files: ["src/**/*.js", "commitlint.config.js"],
     languageOptions: { sourceType: "commonjs", globals: globals.node },

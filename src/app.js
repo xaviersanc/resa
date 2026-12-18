@@ -8,11 +8,15 @@ const bookingsRoutes = require("./routes/bookings.routes");
 const app = express();
 
 app.disable("x-powered-by");
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } },
+  }),
+);
 app.use(
   cors({
     origin:
-      process.env.CORS_ORIGIN || `http://localhost:${process.env.PORT || 3000}`,
+      process.env.APP_ORIGIN || `http://localhost:${process.env.PORT || 3000}`,
   }),
 );
 app.use(express.json());
