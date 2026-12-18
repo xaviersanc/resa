@@ -51,5 +51,30 @@ npm run dev
 - **Windows, le démon Docker ne répond pas** : lancez Docker Desktop.
 - **Mauvaise version de Node** : `nvm use` (Windows : `nvm use 26`).
 
+## Contribuer
+
+Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
+
+```
+type(portée optionnelle): description courte à l'impératif
+```
+
+Types autorisés : `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+
+```bash
+git commit -m "feat(salles): ajouter le filtre par capacité"   # accepté
+git commit -m "update"                                          # refusé
+```
+
+Les hooks Git (Husky + commitlint) s'installent automatiquement avec `npm install` ; un message non conforme fait échouer le commit.
+
+Avant chaque commit, `lint-staged` lance ESLint et Prettier sur les fichiers indexés, puis `secretlint` cherche les secrets. `npm run lint` et `npm run format` les lancent sur tout le projet.
+
 ## Équipe
 
+| Membre            | GitHub                                       | Rôles au Lab 1 | Notes de contribution                              |
+| ----------------- | -------------------------------------------- | -------------- | -------------------------------------------------- |
+| Xavier Sanchez    | [@xaviersanc](https://github.com/xaviersanc) | A et B         | [docs/contributions/xavier.md](docs/contributions/xavier.md)       |
+| Alexandre Sanchez | commits « SANCHEZ Alexandre » | C              | [docs/contributions/alexandre.md](docs/contributions/alexandre.md) |
+
+Les rôles A, B et C sont ceux attribués au Lab 1. Le dépôt est hébergé sur le compte de Xavier ; les commits d'Alexandre portent le nom « SANCHEZ Alexandre ».
