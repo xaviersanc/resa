@@ -63,6 +63,11 @@ describe("checkRules", () => {
   ])("accepte un créneau contigu : %s", (_nom, start, end) => {
     expect(() => service.checkRules(slot(start, end), existing)).not.toThrow();
   });
+
+  test("refuse un créneau qui passe minuit", () => {
+    const nuit = { start: "2026-12-18 23:00", end: "2026-12-19 01:00" };
+    expect(() => service.checkRules(nuit, [])).toThrow(/même jour/);
+  });
 });
 
 describe("createBooking", () => {
