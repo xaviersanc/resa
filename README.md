@@ -75,6 +75,6 @@ Avant chaque commit, `lint-staged` lance ESLint et Prettier sur les fichiers ind
 | Membre            | GitHub                                       | Rôles au Lab 1 | Notes de contribution                              |
 | ----------------- | -------------------------------------------- | -------------- | -------------------------------------------------- |
 | Xavier Sanchez    | [@xaviersanc](https://github.com/xaviersanc) | A et B         | [docs/contributions/xavier.md](docs/contributions/xavier.md)       |
-| Alexandre Sanchez | commits « SANCHEZ Alexandre » | C              | [docs/contributions/alexandre.md](docs/contributions/alexandre.md) |
+| Alexandre Sanchez | [@sonical0](https://github.com/sonical0) | C              | [docs/contributions/alexandre.md](docs/contributions/alexandre.md) |
 
-Les rôles A, B et C sont ceux attribués au Lab 1. Le dépôt est hébergé sur le compte de Xavier ; les commits d'Alexandre portent le nom « SANCHEZ Alexandre ».
+Les rôles A, B et C sont ceux attribués au Lab 1. Le dépôt est hébergé sur le compte de Xavier.
