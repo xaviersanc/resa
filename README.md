@@ -53,6 +53,15 @@ npm run dev
 
 ## Contribuer
 
+Chaque modification part d'un ticket :
+
+1. Crée une branche depuis `dev` à jour, nommée `type/numero-description` (par exemple `fix/14-chevauchement`, `docs/37-contribuer`).
+2. Ouvre une pull request vers `dev`, avec `Closes #numero` dans la description.
+3. Une PR par ticket, relue et approuvée par un autre membre : `dev` est protégée, un push direct est refusé.
+4. Fusion en _squash merge_ : un commit par ticket sur `dev`.
+
+La release se fait par une PR `dev` → `main`, ouverte par Alexandre.
+
 Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
 
 ```
