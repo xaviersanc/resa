@@ -26,11 +26,11 @@ app.use("/api/rooms", roomsRoutes);
 app.use("/api/bookings", bookingsRoutes);
 
 app.use((err, req, res, _next) => {
-  console.error(err);
-  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
-  res.status(status).json({
-    error: status === 500 ? "Erreur interne du serveur" : "Requête invalide",
-  });
+  const status = err.status >= 400 && err.status < 600 ? err.status : 500; // ex. JSON invalide → 400 posé par express.json()
+  if (status >= 500) console.error(err); // le détail reste dans les logs du serveur
+  res
+    .status(status)
+    .json({ error: status >= 500 ? "Erreur interne" : err.message });
 });
 
 module.exports = app;

@@ -1,4 +1,3 @@
-const _ = require("lodash");
 const repository = require("../repositories/bookings.repository");
 
 const OPENING_HOUR = 8;
@@ -34,6 +33,9 @@ function overlaps(a, b) {
 function checkRules(booking, existing) {
   const start = toDate(booking.start);
   const end = toDate(booking.end);
+  if (start.toDateString() !== end.toDateString()) {
+    throw new ValidationError("Une réservation commence et finit le même jour");
+  }
   if (
     minutesOfDay(start) < OPENING_HOUR * 60 ||
     minutesOfDay(end) > CLOSING_HOUR * 60
@@ -57,7 +59,7 @@ function checkRules(booking, existing) {
 }
 
 async function listBookings() {
-  return _.sortBy(await repository.findAll(), "start_at");
+  return repository.findAll();
 }
 
 async function searchBookings(q) {
