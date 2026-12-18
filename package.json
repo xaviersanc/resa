@@ -12,6 +12,7 @@
     "dev": "node --watch src/server.js",
     "doctor": "node scripts/doctor.mjs",
     "prepare": "husky",
+    "test": "jest",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
@@ -32,6 +33,7 @@
     "eslint-config-prettier": "10.2.0",
     "globals": "17.15.0",
     "husky": "^9.1.7",
+    "jest": "^30.5.2",
     "lint-staged": "17.7.0",
     "prettier": "3.10.3",
     "secretlint": "^14.1.0"

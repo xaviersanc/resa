@@ -28,10 +28,7 @@ function minutesOfDay(date) {
 }
 
 function overlaps(a, b) {
-  return (
-    (a.start >= b.start && a.start < b.end) ||
-    (a.end > b.start && a.end <= b.end)
-  );
+  return a.start < b.end && a.end > b.start;
 }
 
 function checkRules(booking, existing) {
