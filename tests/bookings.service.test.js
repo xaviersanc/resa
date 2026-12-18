@@ -1,6 +1,5 @@
 jest.mock("../src/repositories/bookings.repository", () => ({
   findByRoom: jest.fn(),
-  roomExists: jest.fn(),
   insert: jest.fn(),
 }));
 
@@ -63,12 +62,31 @@ describe("checkRules", () => {
   ])("accepte un créneau contigu : %s", (_nom, start, end) => {
     expect(() => service.checkRules(slot(start, end), existing)).not.toThrow();
   });
+
+  test("refuse un créneau qui passe minuit", () => {
+    const nuit = { start: "2026-12-18 23:00", end: "2026-12-19 01:00" };
+    expect(() => service.checkRules(nuit, [])).toThrow(/même jour/);
+  });
+
+  test("un chevauchement porte le statut 409, une règle d'horaire le 400", () => {
+    expect(() => service.checkRules(slot("10:30", "11:30"), existing)).toThrow(
+      expect.objectContaining({ status: 409 }),
+    );
+    expect(() => service.checkRules(slot("07:00", "09:00"), [])).toThrow(
+      expect.objectContaining({ status: 400 }),
+    );
+    expect(() =>
+      service.checkRules(
+        { start: "2026-12-18 23:00", end: "2026-12-19 01:00" },
+        [],
+      ),
+    ).toThrow(expect.objectContaining({ status: 400 }));
+  });
 });
 
 describe("createBooking", () => {
   beforeEach(() => {
     jest.resetAllMocks();
-    repository.roomExists.mockResolvedValue(true);
     repository.findByRoom.mockResolvedValue(existing);
     repository.insert.mockImplementation(async (b) => ({ id: 1, ...b }));
   });
@@ -81,42 +99,34 @@ describe("createBooking", () => {
     });
   });
 
-  test.each([
-    ["salle invalide", { roomId: "x" }],
-    ["titre vide", { title: "  " }],
-    ["date invalide", { start: "pas une date" }],
-    ["fin avant début", { start: "2026-12-18 15:00", end: "2026-12-18 14:00" }],
-  ])("rejette (VALIDATION) : %s", async (_nom, patch) => {
-    await expect(
-      service.createBooking({ ...valid, ...patch }),
-    ).rejects.toMatchObject({
-      code: "VALIDATION",
-    });
+  test("enregistre le titre sans espaces autour", async () => {
+    await service.createBooking({ ...valid, title: "  Réunion  " });
+    expect(repository.insert).toHaveBeenCalledWith(
+      expect.objectContaining({ title: "Réunion", roomId: 1 }),
+    );
   });
 
-  test("rejette une salle inexistante", async () => {
-    repository.roomExists.mockResolvedValue(false);
-    await expect(service.createBooking(valid)).rejects.toMatchObject({
-      code: "VALIDATION",
-    });
+  test("convertit l'identifiant de salle reçu en texte", async () => {
+    await service.createBooking({ ...valid, roomId: "2" });
+    expect(repository.insert).toHaveBeenCalledWith(
+      expect.objectContaining({ roomId: 2 }),
+    );
   });
 
-  test("rejette un chevauchement (BOOKING_RULE)", async () => {
+  test("rejette un chevauchement en 409 (BOOKING_RULE)", async () => {
     await expect(
       service.createBooking({ ...valid, ...slot("09:00", "12:00") }),
-    ).rejects.toMatchObject({ code: "BOOKING_RULE" });
+    ).rejects.toMatchObject({ code: "BOOKING_RULE", status: 409 });
+    expect(repository.insert).not.toHaveBeenCalled();
   });
 
   test.each([
     ["avant l'ouverture", slot("07:00", "09:00")],
     ["après la fermeture", slot("17:00", "19:00")],
     ["plus de 4 heures", slot("08:00", "13:00")],
-  ])(
-    "rejette en VALIDATION (400), pas en conflit : %s",
-    async (_nom, creneau) => {
-      await expect(
-        service.createBooking({ ...valid, ...creneau }),
-      ).rejects.toMatchObject({ code: "VALIDATION" });
-    },
-  );
+  ])("rejette en 400, pas en conflit : %s", async (_nom, creneau) => {
+    await expect(
+      service.createBooking({ ...valid, ...creneau }),
+    ).rejects.toMatchObject({ code: "BOOKING_RULE", status: 400 });
+  });
 });

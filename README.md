@@ -53,6 +53,15 @@ npm run dev
 
 ## Contribuer
 
+Chaque modification part d'un ticket :
+
+1. Crée une branche depuis `dev` à jour, nommée `type/numero-description` (par exemple `fix/14-chevauchement`, `docs/37-contribuer`).
+2. Ouvre une pull request vers `dev`, avec `Closes #numero` dans la description.
+3. Une PR par ticket, relue et approuvée par un autre membre : `dev` est protégée, un push direct est refusé.
+4. Fusion en _squash merge_ : un commit par ticket sur `dev`.
+
+La release se fait par une PR `dev` → `main`, ouverte par Alexandre.
+
 Les messages de commit suivent la convention [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/) :
 
 ```
@@ -74,7 +83,7 @@ Avant chaque commit, `lint-staged` lance ESLint et Prettier sur les fichiers ind
 
 | Membre            | GitHub                                       | Rôles au Lab 1 | Notes de contribution                              |
 | ----------------- | -------------------------------------------- | -------------- | -------------------------------------------------- |
-| Xavier Sanchez    | [@xaviersanc](https://github.com/xaviersanc) | A et B         | [docs/contributions/xavier.md](docs/contributions/xavier.md)       |
-| Alexandre Sanchez | commits « SANCHEZ Alexandre » | C              | [docs/contributions/alexandre.md](docs/contributions/alexandre.md) |
+| Xavier Sanchez    | [@xaviersanc](https://github.com/xaviersanc) | A (versions, éditeur) et B (configuration, secrets) | [docs/contributions/xavier.md](docs/contributions/xavier.md)       |
+| Alexandre Sanchez | [@sonical0](https://github.com/sonical0) | C              | [docs/contributions/alexandre.md](docs/contributions/alexandre.md) |
 
-Les rôles A, B et C sont ceux attribués au Lab 1. Le dépôt est hébergé sur le compte de Xavier ; les commits d'Alexandre portent le nom « SANCHEZ Alexandre ».
+Les rôles A, B et C sont ceux attribués au Lab 1. Le dépôt est hébergé sur le compte de Xavier.

@@ -2,6 +2,35 @@
 
 Toutes les évolutions notables de Résa. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/), commits [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/).
 
+## [1.0.2] - 2026-12-18
+
+Mise en conformité avec les fiches des Labs 1 à 4, et compléments « pour aller plus loin ».
+
+### Ajouté
+
+- Intégration continue (`.github/workflows/ci.yml`) : lint, format, tests et `npm audit --audit-level=high` sur chaque pull request vers `dev` et `main` ; le contrôle `verifier` est exigé par le ruleset (#45)
+- Hook `pre-commit` : refuse tout `.env` indexé, même ajouté avec `git add -f` (#35)
+- Hook `pre-push` : `npm test` avant `npm audit` (#46)
+- Middleware `validate-booking` et `findById` dans le repository des salles (#55)
+- Tests du middleware de validation, des statuts 400 / 409 et du créneau passant minuit : 37 tests (#48, #55)
+
+### Modifié
+
+- commitlint accepte une description qui commence par une majuscule ; lint-staged formate aussi les fichiers `md`, `yml` et `yaml` (#36)
+- `POST /api/bookings` : messages de la fiche (« Salle inconnue », « L'objet est obligatoire »…) ; `BookingRuleError` porte le statut HTTP, 409 seulement pour un chevauchement (#55)
+- Gestionnaire d'erreurs : une erreur 4xx renvoie son message ; une 5xx renvoie « Erreur interne » et n'est détaillée que dans les logs du serveur (#39)
+- Réservations triées en SQL (`ORDER BY b.start_at`) (#47)
+- README : cycle ticket → branche → pull request vers `dev` → squash merge dans « Contribuer » (#37) ; comptes GitHub et rôles dans « Équipe » (#38, #53)
+
+### Corrigé
+
+- Un créneau qui passe minuit (23h → 1h) était accepté (#48)
+
+### Supprimé
+
+- Dépendance `lodash` (#47)
+- `ValidationError` et `validateInput` du service, remplacés par le middleware (#55)
+
 ## [1.0.1] - 2026-12-18
 
 Corrections issues de la revue des Labs 3 et 4.

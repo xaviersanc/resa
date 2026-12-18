@@ -4,7 +4,7 @@ const SELECT_BOOKINGS = `SELECT b.id, b.title, b.start_at, b.end_at, b.room_id, 
   FROM bookings b JOIN rooms r ON r.id = b.room_id`;
 
 async function findAll() {
-  const { rows } = await pool.query(SELECT_BOOKINGS);
+  const { rows } = await pool.query(`${SELECT_BOOKINGS} ORDER BY b.start_at`);
   return rows;
 }
 
@@ -13,13 +13,6 @@ async function findByRoom(roomId) {
     roomId,
   ]);
   return rows;
-}
-
-async function roomExists(roomId) {
-  const { rows } = await pool.query("SELECT 1 FROM rooms WHERE id = $1", [
-    roomId,
-  ]);
-  return rows.length > 0;
 }
 
 async function search(q) {
@@ -38,4 +31,4 @@ async function insert({ roomId, title, start, end }) {
   return rows[0];
 }
 
-module.exports = { findAll, findByRoom, roomExists, search, insert };
+module.exports = { findAll, findByRoom, search, insert };

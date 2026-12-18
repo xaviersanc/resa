@@ -1,3 +1,7 @@
+if git diff --cached --name-only | grep -qE '(^|/)\.env$'; then
+  echo "❌ .env ne doit jamais être commité : git restore --staged .env"
+  exit 1
+fi
 npx --no -- lint-staged
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$files" ] && exit 0
