@@ -7,6 +7,6 @@ Le README demande d'installer PostgreSQL à la main, de créer la base, puis `np
 
 **Critères d'acceptation**
 
-- [ ] Depuis un clone tout neuf, l'application démarre avec 3 commandes documentées dans le README
-- [ ] Le README liste les prérequis (avec versions) et contient une section « Dépannage »
-- [ ] Testé par **chaque** membre de l'équipe sur sa machine
+- [x] Depuis un clone tout neuf, l'application démarre avec 3 commandes documentées dans le README
+- [x] Le README liste les prérequis (avec versions) et contient une section « Dépannage »
+- [x] Testé par **chaque** membre de l'équipe sur sa machine

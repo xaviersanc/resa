@@ -12,6 +12,13 @@ class BookingRuleError extends Error {
   }
 }
 
+class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.code = "VALIDATION";
+  }
+}
+
 function toDate(value) {
   return new Date(String(value).replace(" ", "T"));
 }
@@ -21,10 +28,7 @@ function minutesOfDay(date) {
 }
 
 function overlaps(a, b) {
-  return (
-    (a.start >= b.start && a.start < b.end) ||
-    (a.end > b.start && a.end <= b.end)
-  );
+  return a.start < b.end && a.end > b.start;
 }
 
 function checkRules(booking, existing) {
@@ -60,7 +64,36 @@ async function searchBookings(q) {
   return repository.search(q);
 }
 
-async function createBooking(input) {
+async function validateInput(input) {
+  const { roomId, title, start, end } = input || {};
+  const id = Number(roomId);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new ValidationError("Salle invalide");
+  }
+  if (typeof title !== "string" || title.trim() === "") {
+    throw new ValidationError("Le titre est obligatoire");
+  }
+  const startDate = toDate(start);
+  const endDate = toDate(end);
+  if (
+    typeof start !== "string" ||
+    typeof end !== "string" ||
+    isNaN(startDate) ||
+    isNaN(endDate)
+  ) {
+    throw new ValidationError("Dates de début et de fin invalides");
+  }
+  if (endDate <= startDate) {
+    throw new ValidationError("La fin doit être après le début");
+  }
+  if (!(await repository.roomExists(id))) {
+    throw new ValidationError("Cette salle n'existe pas");
+  }
+  return { roomId: id, title: title.trim(), start, end };
+}
+
+async function createBooking(rawInput) {
+  const input = await validateInput(rawInput);
   const existing = await repository.findByRoom(input.roomId);
   checkRules(input, existing);
   return repository.insert(input);
@@ -72,4 +105,5 @@ module.exports = {
   createBooking,
   checkRules,
   BookingRuleError,
+  ValidationError,
 };
