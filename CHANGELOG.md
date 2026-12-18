@@ -2,6 +2,23 @@
 
 Toutes les évolutions notables de Résa. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/), commits [Conventional Commits](https://www.conventionalcommits.org/fr/v1.0.0/).
 
+## [1.0.1] - 2026-12-18
+
+Corrections issues de la revue des Labs 3 et 4.
+
+### Ajouté
+
+- `eslint-plugin-security` dans la configuration ESLint
+- Variable `APP_ORIGIN` dans `.env.example`
+- Notes de contribution d'Alexandre et de Xavier, avec la répartition des tickets vérifiée sur l'historique git (#20)
+
+### Modifié
+
+- `POST /api/bookings` renvoie 400 pour un créneau hors horaires (8h-18h) ou de plus de 4 h ; seul un chevauchement renvoie 409
+- La variable d'origine CORS s'appelle désormais `APP_ORIGIN` (l'ancienne `CORS_ORIGIN` n'est plus lue)
+- `helmet` n'envoie plus `upgrade-insecure-requests`
+- La page a un titre `h1` et le logo décoratif a un `alt` vide
+
 ## [1.0.0] - 2026-12-18
 
 Première version publiée : application de réservation des salles du campus, conteneurisée, testée et durcie.
